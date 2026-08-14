@@ -1,0 +1,88 @@
+{{ 'gb-organic.css' | asset_url | stylesheet_tag }}
+
+<section class="gb-hero" id="GbHero-{{ section.id }}">
+  <div class="gb-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 3840
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '100vw',
+          widths: '750, 1100, 1500, 1780, 2000, 3000, 3840',
+          alt: section.settings.brand
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="gb-hero__overlay" aria-hidden="true"></div>
+  <div class="gb-hero__content">
+    {%- if section.settings.brand != blank -%}
+      <p class="gb-hero__brand">{{ section.settings.brand | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.headline != blank -%}
+      <h1 class="gb-hero__headline">{{ section.settings.headline | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="gb-hero__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    <div class="gb-hero__actions">
+      {%- if section.settings.button_label_1 != blank -%}
+        <a
+          class="button"
+          {% if section.settings.button_link_1 == blank %}
+            role="link" aria-disabled="true"
+          {% else %}
+            href="{{ section.settings.button_link_1 }}"
+          {% endif %}
+        >
+          {{ section.settings.button_label_1 | escape }}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.button_label_2 != blank -%}
+        <a
+          class="button button--secondary"
+          {% if section.settings.button_link_2 == blank %}
+            role="link" aria-disabled="true"
+          {% else %}
+            href="{{ section.settings.button_link_2 }}"
+          {% endif %}
+        >
+          {{ section.settings.button_label_2 | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GB mountain hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "brand", "label": "Brand name", "default": "Hunza Harvest" },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Organic foods from Gilgit-Baltistan"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Dry fruits, mountain honey, and herbal goods — sourced from Hunza valleys and packed for Pakistan-wide delivery."
+    },
+    { "type": "text", "id": "button_label_1", "label": "Primary button", "default": "Shop dry fruits" },
+    { "type": "url", "id": "button_link_1", "label": "Primary link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "Meet growers" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary link" }
+  ],
+  "presets": [{ "name": "GB mountain hero" }]
+}
+{% endschema %}

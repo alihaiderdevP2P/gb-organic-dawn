@@ -1,0 +1,44 @@
+{{ 'gb-organic.css' | asset_url | stylesheet_tag }}
+
+<section class="gb-trust">
+  {%- for block in section.blocks -%}
+    <div class="gb-trust__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.title != blank -%}
+        <strong>{{ block.settings.title | escape }}</strong>
+      {%- endif -%}
+      {%- if block.settings.text != blank -%}
+        <span>{{ block.settings.text | escape }}</span>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "GB trust bar",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Valley sourced" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Direct from GB growers" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GB trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "title": "Valley sourced", "text": "Direct from GB growers" } },
+        { "type": "item", "settings": { "title": "Pakistan delivery", "text": "Careful packing nationwide" } },
+        { "type": "item", "settings": { "title": "Natural finish", "text": "No artificial additives" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

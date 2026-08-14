@@ -1,0 +1,117 @@
+{{ 'gb-organic.css' | asset_url | stylesheet_tag }}
+
+<section class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="gb-stories">
+    <div class="gb-stories__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="gb-cats__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="gb-cats__title {{ section.settings.heading_size }}">
+          {{ section.settings.title | escape }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte" style="margin-top: 0.75rem; color: var(--gb-mute);">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="gb-stories__grid">
+      {%- for block in section.blocks -%}
+        <article class="gb-stories__card" {{ block.shopify_attributes }}>
+          <div>
+            {%- if block.settings.place != blank -%}
+              <p class="gb-stories__place">{{ block.settings.place | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <p class="gb-stories__quote">{{ block.settings.quote | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.name != blank -%}
+            <p class="gb-stories__name">{{ block.settings.name | escape }}</p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GB seller stories",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Growers" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Stories from the mountains" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Intro",
+      "default": "<p>Every pack traces back to a family orchard or apiary in Gilgit-Baltistan.</p>"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "text", "id": "place", "label": "Place", "default": "Hunza" },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Our apricots dry in mountain air — no sugar, no shortcuts."
+        },
+        { "type": "text", "id": "name", "label": "Name", "default": "Amina · Orchard keeper" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GB seller stories",
+      "blocks": [
+        {
+          "type": "story",
+          "settings": {
+            "place": "Hunza",
+            "quote": "Our apricots dry in mountain air — no sugar, no shortcuts.",
+            "name": "Amina · Orchard keeper"
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "place": "Skardu",
+            "quote": "Walnuts from high orchards, cracked and packed by hand each season.",
+            "name": "Karim · Grower"
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "place": "Nagar",
+            "quote": "Raw honey pulled from wildflower slopes above the river.",
+            "name": "Sajida · Apiary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

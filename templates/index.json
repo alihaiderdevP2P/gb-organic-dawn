@@ -1,51 +1,78 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "gb_hero": {
+      "type": "gb-hero",
+      "settings": {
+        "brand": "Hunza Harvest",
+        "headline": "Organic foods from Gilgit-Baltistan",
+        "text": "Dry fruits, mountain honey, and herbal goods — sourced from Hunza valleys and packed for Pakistan-wide delivery.",
+        "button_label_1": "Shop dry fruits",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Meet growers",
+        "button_link_2": "shopify://pages/about"
+      }
+    },
+    "gb_trust": {
+      "type": "gb-trust-bar",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "t1": {
+          "type": "item",
+          "settings": { "title": "Valley sourced", "text": "Direct from GB growers" }
+        },
+        "t2": {
+          "type": "item",
+          "settings": { "title": "Pakistan delivery", "text": "Careful packing nationwide" }
+        },
+        "t3": {
+          "type": "item",
+          "settings": { "title": "Natural finish", "text": "No artificial additives" }
+        }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    },
+    "gb_categories": {
+      "type": "gb-categories",
+      "blocks": {
+        "c1": {
+          "type": "category",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "title": "Dry Fruits",
+            "subtitle": "Hunza apricots & walnuts",
+            "link": "shopify://collections/all"
           }
         },
-        "button": {
-          "type": "buttons",
+        "c2": {
+          "type": "category",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "Mountain Honey",
+            "subtitle": "Raw & seasonal",
+            "link": "shopify://collections/all"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Herbal Goods",
+            "subtitle": "Teas & local remedies",
+            "link": "shopify://collections/all"
           }
         }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["c1", "c2", "c3"],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "eyebrow": "From the valleys",
+        "title": "Shop GB products",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
+        "title": "Seasonal picks",
+        "heading_size": "h1",
+        "description": "Best sellers from orchards and apiaries across Gilgit-Baltistan.",
+        "show_description": true,
         "description_style": "body",
         "collection": "all",
         "products_to_show": 8,
@@ -53,23 +80,93 @@
         "color_scheme": "scheme-1",
         "full_width": false,
         "show_view_all": true,
-        "view_all_style": "solid",
+        "view_all_style": "outline",
         "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "swipe_on_mobile": true,
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
+        "show_rating": true,
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "gb_stories": {
+      "type": "gb-seller-stories",
+      "blocks": {
+        "s1": {
+          "type": "story",
+          "settings": {
+            "place": "Hunza",
+            "quote": "Our apricots dry in mountain air — no sugar, no shortcuts.",
+            "name": "Amina · Orchard keeper"
+          }
+        },
+        "s2": {
+          "type": "story",
+          "settings": {
+            "place": "Skardu",
+            "quote": "Walnuts from high orchards, cracked and packed by hand each season.",
+            "name": "Karim · Grower"
+          }
+        },
+        "s3": {
+          "type": "story",
+          "settings": {
+            "place": "Nagar",
+            "quote": "Raw honey pulled from wildflower slopes above the river.",
+            "name": "Sajida · Apiary"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "eyebrow": "Growers",
+        "title": "Stories from the mountains",
+        "heading_size": "h1",
+        "text": "<p>Every pack traces back to a family orchard or apiary in Gilgit-Baltistan.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Harvest updates",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Seasonal drops, grower stories, and delivery notes — a few times a year.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": ["heading", "paragraph", "email_form"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "gb_hero",
+    "gb_trust",
+    "gb_categories",
+    "featured_collection",
+    "gb_stories",
+    "newsletter"
   ]
 }
